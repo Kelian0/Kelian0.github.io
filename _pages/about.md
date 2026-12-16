@@ -16,7 +16,7 @@ permalink: /
       >
       <div class="intro-headings">
         <span class="intro-name">{{ site.first_name }} {{ site.last_name }}.</span>
-        <span class="intro-role">Last-Year Master&rsquo;s Student &middot; Data Science</span>
+        <span class="intro-role">M.Sc. Data Science &middot; Engineering Student</span>
         <span class="intro-location">Lille, France</span>
       </div>
     </div>
@@ -26,13 +26,10 @@ permalink: /
     <p class="intro-bio">
       Pursuing a dual degree in <strong>Engineering</strong> and <strong>Data Science</strong> at
       <strong>&Eacute;cole Centrale de Lille</strong> and <strong>Universit&eacute; de Lille</strong>,
-      with an exchange semester at <strong>Doshisha University</strong> (Kyoto) and Data Science
-      experience at <strong>D&eacute;cathlon Digital</strong>.
-    </p>
-
-    <p class="intro-availability">
-      Looking for a <strong>6-month Data Scientist internship starting in March</strong>, with a
-      strong focus on applied research and innovation.
+      with Data Science experience at <strong>D&eacute;cathlon Digital</strong> and an exchange semester
+      at <strong>Doshisha University</strong> in Kyoto. I am currently looking for a 6-month
+      <strong>Data Scientist</strong> internship starting in March, with a strong focus on applied
+      research and innovation.
     </p>
 
     <nav class="index-nav" aria-label="Section shortcuts">
@@ -47,9 +44,6 @@ permalink: /
         {%- if site.data.socials.github_username -%}
           <li><a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         {%- endif -%}
-        {%- if site.data.socials.email -%}
-          <li><a href="mailto:{{ site.data.socials.email }}">Email</a></li>
-        {%- endif -%}
       </ul>
     </nav>
   </section>
@@ -61,7 +55,7 @@ permalink: /
     <div class="post-list">
       {%- assign sorted_projects = site.projects | sort: "importance" -%}
       {%- if sorted_projects.size > 0 -%}
-        {%- for project in sorted_projects limit: 5 -%}
+        {%- for project in sorted_projects limit: 4 -%}
           <article class="post-box">
             <h2 class="post-title">
               <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
@@ -177,25 +171,6 @@ permalink: /
             <a class="tag" href="{{ '/projects/?tag=deep-learning' | relative_url }}">deep-learning</a>
           </div>
         </article>
-
-        <article class="post-box">
-          <h2 class="post-title">
-            <a href="{{ '/projects/#solar-foundry' | relative_url }}">Fresnel-Lens Solar Foundry</a>
-          </h2>
-          <div class="post-date">Since 2022 &middot; Engineering Team Project &middot; &Eacute;cole Centrale de Lille</div>
-          <p>
-            Collaborative mechanical and optical engineering project to design, prototype,
-            and assemble a solar foundry concentrating thermal energy with three Fresnel lenses.
-          </p>
-          <div class="post-meta-row">
-            <span class="status-note">Full write-up in preparation</span>
-          </div>
-          <div class="taglist">
-            <span class="tag-label">Tags:</span>
-            <a class="tag" href="{{ '/projects/?tag=engineering' | relative_url }}">engineering</a>
-            <a class="tag" href="{{ '/projects/?tag=hardware' | relative_url }}">hardware</a>
-          </div>
-        </article>
       {%- endif -%}
     </div>
 
@@ -204,7 +179,7 @@ permalink: /
     </div>
   </section>
 
-  <!-- Left Column, Row 2: Experience, Education & Technical Stack -->
+  <!-- Left Column, Row 2: Experience & Education -->
   <section class="notes-col" id="experience" aria-labelledby="experience-heading">
     <h1 class="tag-block-heading" id="experience-heading">Experience</h1>
 
@@ -224,11 +199,7 @@ permalink: /
             {%- if item.location %} &middot; {{ item.location | escape }}{% endif -%}
           </div>
           {%- if item.highlights and item.highlights.size > 0 -%}
-            <ul class="ed-exp-list">
-              {%- for bullet in item.highlights -%}
-                <li>{{ bullet | escape }}</li>
-              {%- endfor -%}
-            </ul>
+            <p>{{ item.highlights | join: " " | escape }}</p>
           {%- endif -%}
         </article>
       {%- endfor -%}
@@ -261,22 +232,6 @@ permalink: /
         </article>
       {%- endfor -%}
     </div>
-
-    <h1 class="tag-block-heading ed-sub-heading" id="skills">Tools &amp; Languages</h1>
-    <dl class="ed-meta-list">
-      {%- for skill in cv_sections.Skills limit: 2 -%}
-        <dt>{{ skill.name | escape }}</dt>
-        <dd>{{ skill.keywords | escape }}</dd>
-      {%- endfor -%}
-      {%- if cv_sections.Languages and cv_sections.Languages.size > 0 -%}
-        <dt>Languages</dt>
-        <dd>
-          {%- for lang in cv_sections.Languages -%}
-            {{ lang.name | escape }} ({{ lang.summary | escape }}){% unless forloop.last %} &middot; {% endunless %}
-          {%- endfor -%}
-        </dd>
-      {%- endif -%}
-    </dl>
 
     <div class="archive-link-wrap">
       <a class="archive-link" href="{{ '/cv/' | relative_url }}">Full Curriculum Vitae &rarr;</a>
