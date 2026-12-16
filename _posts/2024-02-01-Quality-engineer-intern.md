@@ -8,5 +8,4 @@ tags: [exp_pro]
 location: Future Home, Lomme, France
 duration: 6 months
 ---
-Updated and maintained the supplier database  
-Ensured compliance with European regulations
+Updated and maintained the supplier database, and ensured compliance with European regulations.

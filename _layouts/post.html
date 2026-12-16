@@ -2,63 +2,111 @@
 layout: default
 ---
 
+{%- assign primary_cat = page.categories | first -%}
+{%- if primary_cat == 'resources' -%}
+  {%- assign back_url = '/resources/' -%}
+  {%- assign back_label = 'Back to Resources' -%}
+{%- else -%}
+  {%- assign back_url = '/' -%}
+  {%- assign back_label = 'Back to Career' -%}
+{%- endif -%}
+
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
-  <header class="post-header">
+  <a class="back-link" href="{{ back_url | relative_url }}">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i> {{ back_label }}
+  </a>
+
+  <header class="post-header post-header-modern">
+    {%- if page.tags and page.tags.size > 0 -%}
+      <div class="badge-row">
+        {%- for tag in page.tags -%}
+          {%- if tag == 'exp_pro' -%}
+            <span class="badge badge-accent">Experience</span>
+          {%- elsif tag == 'formation' -%}
+            <span class="badge badge-accent">Education</span>
+          {%- else -%}
+            <span class="badge">{{ tag }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
 
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      {%- assign date_format = site.date_format | default: "%b %-d, %Y" -%}
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {{ page.date | date: date_format }}
-      </time>
-      {%- if page.last_modified_at -%}
-        ~ 
-        {%- assign mdate = page.last_modified_at | date_to_xmlschema -%}
-        <time class="dt-modified" datetime="{{ mdate }}" itemprop="dateModified">
-          {{ mdate | date: date_format }}
-        </time>
+
+    <div class="meta-pills">
+      <span class="meta-pill">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        {%- if page.period -%}
+          {{ page.period | escape }}
+        {%- else -%}
+          <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+            {{ page.date | date: "%B %Y" }}
+          </time>
+        {%- endif -%}
+      </span>
+
+      {%- if page.duration -%}
+        <span class="meta-pill">
+          <i class="far fa-clock" aria-hidden="true"></i> {{ page.duration | escape }}
+        </span>
       {%- endif -%}
-      {% if page.duration %}
-      &nbsp; • &nbsp; <span><i class="far fa-clock"></i> {{ page.duration }}</span>
-      {% endif %}
+
       {%- if page.location -%}
-      &nbsp; • &nbsp; <span><i class="fas fa-map-marker-alt"></i> {{ page.location }}</span>
+        <span class="meta-pill">
+          <i class="fas fa-location-dot" aria-hidden="true"></i> {{ page.location | escape }}
+        </span>
       {%- endif -%}
-
-    </p>
-
+    </div>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
 
-  <footer class="post-footer">
+  {%- if primary_cat -%}
+    {%- assign cat_posts = site.categories[primary_cat] -%}
+    {%- assign prev_in_cat = nil -%}
+    {%- assign next_in_cat = nil -%}
+    {%- for item in cat_posts -%}
+      {%- if item.url == page.url -%}
+        {%- assign idx = forloop.index0 -%}
+        {%- assign newer_idx = idx | minus: 1 -%}
+        {%- assign older_idx = idx | plus: 1 -%}
+        {%- if newer_idx >= 0 -%}
+          {%- assign next_in_cat = cat_posts[newer_idx] -%}
+        {%- endif -%}
+        {%- if older_idx < cat_posts.size -%}
+          {%- assign prev_in_cat = cat_posts[older_idx] -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
 
-    <nav class="post-pagination" role="navigation">
-      {% if page.previous %}
-        <a class="post-previous" href="{{ page.previous.url | relative_url }}">
-          <h4 class="post-pagination-label">Prev</h4>
-          <span class="post-pagination-title">
-            <i class="fas fa-arrow-left"></i> {{ page.previous.title | markdownify | strip_html }}
-          </span>
-        </a>
-      {% endif %}
+    {%- if prev_in_cat or next_in_cat -%}
+      <footer class="post-footer">
+        <nav class="post-pagination" role="navigation" aria-label="Post navigation">
+          {% if prev_in_cat %}
+            <a class="post-previous" href="{{ prev_in_cat.url | relative_url }}">
+              <span class="post-pagination-label">Previous</span>
+              <span class="post-pagination-title">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> {{ prev_in_cat.title | escape }}
+              </span>
+            </a>
+          {% else %}
+            <span class="post-previous"></span>
+          {% endif %}
 
-      {% if page.next %}
-        <a class="post-next" href="{{ page.next.url | relative_url }}">
-          <h4 class="post-pagination-label">Next</h4>
-          <span class="post-pagination-title">
-            {{ page.next.title | markdownify | strip_html }} <i class="fas fa-arrow-right"></i>
-          </span>
-        </a>
-      {% endif %}
-    </nav>
-  </footer>
+          {% if next_in_cat %}
+            <a class="post-next" href="{{ next_in_cat.url | relative_url }}">
+              <span class="post-pagination-label">Next</span>
+              <span class="post-pagination-title">
+                {{ next_in_cat.title | escape }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </span>
+            </a>
+          {% endif %}
+        </nav>
+      </footer>
+    {%- endif -%}
+  {%- endif -%}
 
-  {% if page.comments != false and jekyll.environment == "production" and site.disqus %}
-    {% include disqus.html %}
-  {% endif %}
-  
 </article>

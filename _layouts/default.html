@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
   <head>
     {% include head.html %}
@@ -10,7 +10,7 @@
       <header class="site-header">
         {% include header.html %}
       </header>
-      
+
       <div class="site-body wrapper">
         <aside class="site-sidebar" id="site-sidebar">
           {% if page.toc %}
@@ -19,7 +19,7 @@
             {% include sidebar.html %}
           {% endif %}
         </aside>
-        <main class="site-main" id="site-main" aria-label="Content" tabindex="1">
+        <main class="site-main" id="site-main" aria-label="Content" tabindex="-1">
           {{ content }}
           <footer class="site-footer">
             {% include footer.html %}
