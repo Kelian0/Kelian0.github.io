@@ -7,10 +7,30 @@ nav: true
 nav_order: 3
 ---
 
-### Business Card
+<div class="kp-resource-list">
+  <article class="kp-resource-card">
+    <div class="kp-resource-icon" aria-hidden="true">
+      <i class="fa-regular fa-id-card"></i>
+    </div>
+    <div class="kp-resource-body">
+      <h3>Business Card (PDF)</h3>
+      <p>Download a print-ready copy of my personal business card.</p>
+      <a class="kp-inline-link" href="https://github.com/Kelian0/practice_session_my_card/releases/download/latest/card.pdf" target="_blank" rel="noopener noreferrer">
+        Download PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+  </article>
 
-You can download my business card PDF [here](https://github.com/Kelian0/practice_session_my_card/releases/download/latest/card.pdf).
-
-### Resume
-
-View my full interactive resume on the [CV page](/cv/). A downloadable PDF version will be added here soon.
+  <article class="kp-resource-card">
+    <div class="kp-resource-icon" aria-hidden="true">
+      <i class="fa-regular fa-file-lines"></i>
+    </div>
+    <div class="kp-resource-body">
+      <h3>Curriculum Vitae</h3>
+      <p>Browse my full structured academic &amp; engineering resume online.</p>
+      <a class="kp-inline-link" href="{{ '/cv/' | relative_url }}">
+        Open CV <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </article>
+</div>
