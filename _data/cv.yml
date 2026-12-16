@@ -1,0 +1,93 @@
+cv:
+  name: Kélian Pons
+  label: Data Science & Engineering Student
+  email: kelian.pons@centrale.centralelille.fr
+  location: Lille, France
+  image: ""
+  summary: Engineering student at Centrale Lille pursuing a double degree in Master Data Science at Université de Lille, focused on machine learning, deep learning, computer vision, and signal processing.
+
+  social_networks:
+    - network: GitHub
+      username: Kelian0
+    # - network: LinkedIn
+    #   username: your-linkedin-username
+
+  sections:
+    Education:
+      - institution: Université de Lille & Centrale Lille
+        location: Lille, France
+        area: Data Science
+        studyType: Master (Double Degree)
+        start_date: 2025-09
+        end_date: present
+        courses: "Machine Learning, Deep Learning, Statistics, Probability, Mathematics, Optimization, Databases, Algorithms and Complexity"
+        highlights:
+          - "Research project: Study on image analysis for biodiversity inventorying."
+
+      - institution: Doshisha University
+        location: Kyoto, Japan
+        area: Data Science & Signal Processing
+        studyType: Exchange Semester
+        start_date: 2025-03
+        end_date: 2025-07
+        courses: "Advanced Pattern Recognition, Advanced Signal Processing, Advanced Statistical Finance"
+        highlights:
+          - "Stock price forecasting on the Nikkei 225 index using LSTM and LLM models."
+          - "Logo detection on images using CNN models."
+
+      - institution: Centrale Lille
+        location: Lille, France
+        area: General Engineering
+        studyType: Engineering Degree (Diplôme d'Ingénieur)
+        start_date: 2022-09
+        end_date: 2025-09
+        courses: "Data Science, Project Management, Embedded Systems, CAD, Telecommunications Systems, Signal Processing, Aerodynamics"
+        highlights:
+          - "Team solar oven project: designed and assembled a solar foundry using 3 Fresnel lenses."
+
+      - institution: Lycée La Martinière Monplaisir
+        location: Lyon, France
+        area: Mathematics & Physics
+        studyType: Preparatory Class for Engineering Schools (CPGE)
+        start_date: 2020-09
+        end_date: 2022-07
+        highlights:
+          - "2-year intensive undergraduate studies preparing for nationwide competitive examinations for French engineering schools."
+
+      - institution: Lycée Xavier Mallet
+        location: Le Teil, France
+        area: Scientific Option
+        studyType: General High School (Baccalauréat)
+        start_date: 2017-09
+        end_date: 2020-07
+        highlights:
+          - "Graduated with honors."
+
+    Experience:
+      - company: Future Home
+        position: Quality Engineer Intern
+        location: Lomme, France
+        start_date: 2024-02
+        end_date: 2024-07
+        highlights:
+          - "Updated and maintained the supplier database."
+          - "Ensured compliance with European regulations."
+
+      - company: CNPE Cruas-Meysse (Nuclear Power Plant)
+        position: Engineering Support
+        location: Cruas-Meysse, France
+        start_date: 2023-02
+        end_date: 2023-03
+        highlights:
+          - "Drafted and submitted work requests for non-compliant equipment."
+          - "Assisted engineers with various technical tasks."
+
+    Volunteer:
+      - company: WWOOF (World Wide Opportunities on Organic Farms)
+        position: Agricultural & Hospitality Volunteer
+        location: Sweden, Denmark, Germany, Spain, Japan
+        start_date: 2024-09
+        end_date: 2025-02
+        highlights:
+          - "Planting, harvesting, and washing fruit and vegetables; animal care."
+          - "Restaurant assistance: dishwashing, cleaning, and maintenance of premises."
