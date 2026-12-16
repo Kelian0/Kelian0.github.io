@@ -3,38 +3,31 @@
 # (This template file is excluded from builds in _config.yml.)
 layout: page
 title: Project Title
-description: One-sentence summary shown on the project card.
-# img: assets/img/projects/my_project.png
+period: "2025–2026"
+context: "M1 Research Project · Université de Lille"
+description: Concise summary describing the problem, methodology, dataset/scale, and main findings.
 importance: 1
-category: data-science # matches display_categories in _pages/projects.md (data-science, engineering)
+category: data-science
+tags: [deep-learning, computer-vision, python, research]
 github: https://github.com/Kelian0/repo-name
+# report: https://github.com/Kelian0/repo-name/blob/main/report.pdf
+# img: assets/img/projects/my_project.png
 # toc:
 #   sidebar: left
 ---
 
 ## Overview
 
-Describe the problem, context, and motivation.
+Describe the research question or engineering problem and its motivation.
 
 ## Methodology
 
-Explain the dataset, model architecture, algorithms, or engineering design.
-You can write LaTeX math (e.g., $\mathcal{L}(\theta)$), fenced code blocks, Mermaid diagrams, or embed Plotly / Jupyter notebooks natively in al-folio.
+Detail the data pipeline, model architectures, algorithms, or experimental setup.
+Supports LaTeX math (e.g., $\mathcal{L}(\theta)$), syntax-highlighted code, tables, Plotly charts, and Jupyter notebooks natively.
 
 ## Results
 
-Share key quantitative metrics, tables, or visual outputs:
-
-<!--
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/projects/result.png" title="Result plot" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  Caption explaining the figure.
-</div>
--->
+Present benchmarks, evaluation metrics, ablations, or figures.
 
 ## Links
 
