@@ -1,215 +1,169 @@
 ---
-layout: default
-title: Research & Projects
+layout: page
+title: projects
 permalink: /projects/
-description: Selected Data Science, Machine Learning, Reinforcement Learning, Computer Vision, and Engineering projects.
+description: Selected Data Science, Reinforcement Learning, Computer Vision, and Engineering projects.
 nav: true
 nav_order: 1
 ---
 
-<div class="ed-page">
-  <header class="ed-page-header">
-    <h1 class="ed-page-title">Research &amp; Projects</h1>
-    <p class="ed-page-subtitle">
-      Selected work in machine learning, reinforcement learning, computer vision, and applied engineering.
-    </p>
-  </header>
+{%- assign sorted_projects = site.projects | sort: "importance" -%}
 
-  {%- assign sorted_projects = site.projects | sort: "importance" -%}
-
-  <div class="ed-filter-bar" id="project-filters" role="toolbar" aria-label="Filter projects by tag">
-    <button type="button" class="ed-filter-btn is-active" data-filter="all">All</button>
-    {%- if sorted_projects.size > 0 -%}
-      {%- assign all_tags = "" -%}
-      {%- for project in sorted_projects -%}
-        {%- for tag in project.tags -%}
-          {%- assign slug = tag | slugify -%}
-          {%- assign check = "|" | append: slug | append: "|" -%}
-          {%- unless all_tags contains check -%}
-            {%- assign all_tags = all_tags | append: check -%}
-          {%- endunless -%}
-        {%- endfor -%}
+<div class="kp-filter-bar" id="kp-project-filters" role="toolbar" aria-label="Filter projects by tag">
+  <button type="button" class="kp-filter-btn is-active" data-filter="all">All</button>
+  {%- if sorted_projects.size > 0 -%}
+    {%- assign all_tags = "" -%}
+    {%- for project in sorted_projects -%}
+      {%- for tag in project.tags -%}
+        {%- assign slug = tag | slugify -%}
+        {%- assign check = "|" | append: slug | append: "|" -%}
+        {%- unless all_tags contains check -%}
+          {%- assign all_tags = all_tags | append: check -%}
+        {%- endunless -%}
       {%- endfor -%}
-      {%- assign unique_tags = all_tags | split: "|" -%}
-      {%- for t in unique_tags -%}
-        {%- if t != "" -%}
-          <button type="button" class="ed-filter-btn" data-filter="{{ t }}">{{ t }}</button>
-        {%- endif -%}
-      {%- endfor -%}
-    {%- else -%}
-      <button type="button" class="ed-filter-btn" data-filter="bandits">bandits</button>
-      <button type="button" class="ed-filter-btn" data-filter="reinforcement-learning">reinforcement-learning</button>
-      <button type="button" class="ed-filter-btn" data-filter="computer-vision">computer-vision</button>
-      <button type="button" class="ed-filter-btn" data-filter="deep-learning">deep-learning</button>
-      <button type="button" class="ed-filter-btn" data-filter="time-series">time-series</button>
-      <button type="button" class="ed-filter-btn" data-filter="llm">llm</button>
-      <button type="button" class="ed-filter-btn" data-filter="research">research</button>
-      <button type="button" class="ed-filter-btn" data-filter="data-science">data-science</button>
-      <button type="button" class="ed-filter-btn" data-filter="engineering">engineering</button>
-      <button type="button" class="ed-filter-btn" data-filter="hardware">hardware</button>
-    {%- endif -%}
-  </div>
+    {%- endfor -%}
+    {%- assign unique_tags = all_tags | split: "|" -%}
+    {%- for t in unique_tags -%}
+      {%- if t != "" -%}
+        <button type="button" class="kp-filter-btn" data-filter="{{ t }}">{{ t }}</button>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    <button type="button" class="kp-filter-btn" data-filter="bandits">bandits</button>
+    <button type="button" class="kp-filter-btn" data-filter="computer-vision">computer-vision</button>
+    <button type="button" class="kp-filter-btn" data-filter="deep-learning">deep-learning</button>
+    <button type="button" class="kp-filter-btn" data-filter="time-series">time-series</button>
+    <button type="button" class="kp-filter-btn" data-filter="research">research</button>
+    <button type="button" class="kp-filter-btn" data-filter="engineering">engineering</button>
+  {%- endif -%}
+</div>
 
-  <div class="post-list" id="projects-archive-list">
-    {%- if sorted_projects.size > 0 -%}
-      {%- for project in sorted_projects -%}
-        {%- capture tag_slugs -%}{% for tag in project.tags %}{{ tag | slugify }} {% endfor %}{%- endcapture -%}
-        <article class="post-box" data-tags="{{ tag_slugs | strip }}">
-          <h2 class="post-title">
-            <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
-          </h2>
-          {%- if project.period or project.context -%}
-            <div class="post-date">
-              {{ project.period | escape }}{% if project.period and project.context %} &middot; {% endif %}{{ project.context | escape }}
-            </div>
+<div class="kp-project-grid" id="kp-project-grid">
+  {%- if sorted_projects.size > 0 -%}
+    {%- for project in sorted_projects -%}
+      {%- capture tag_slugs -%}{% for tag in project.tags %}{{ tag | slugify }} {% endfor %}{%- endcapture -%}
+      <article class="kp-project-card" data-tags="{{ tag_slugs | strip }}">
+        <div class="kp-project-top">
+          {%- if project.category -%}
+            <span class="kp-tag">{{ project.category | escape }}</span>
           {%- endif -%}
-          {%- if project.description -%}
-            <p>{{ project.description | escape }}</p>
-          {%- endif -%}
-          <div class="post-meta-row">
-            <div class="card-actions">
-              {%- if project.github -%}
-                <a class="inline-action" href="{{ project.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-              {%- endif -%}
-              {%- if project.report -%}
-                <a class="inline-action" href="{{ project.report }}" target="_blank" rel="noopener noreferrer">PDF Report</a>
-              {%- endif -%}
-            </div>
-            <a class="ellipsis-link" href="{{ project.url | relative_url }}"><span class="ellipsis">Read Project Page &rarr;</span></a>
+        </div>
+        <h3 class="kp-project-title">
+          <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+        </h3>
+        {%- if project.period or project.context -%}
+          <div class="kp-meta">
+            <span>{{ project.period | escape }}{% if project.period and project.context %} &middot; {% endif %}{{ project.context | escape }}</span>
           </div>
-          {%- if project.tags and project.tags.size > 0 -%}
-            <div class="taglist">
-              <span class="tag-label">Tags:</span>
-              {%- for tag in project.tags -%}
-                <button type="button" class="tag tag-btn" data-filter="{{ tag | slugify }}">{{ tag | escape }}</button>
-              {%- endfor -%}
-            </div>
+        {%- endif -%}
+        {%- if project.description -%}
+          <p class="kp-project-desc">{{ project.description | escape }}</p>
+        {%- endif -%}
+        <div class="kp-project-footer">
+          <a class="kp-inline-link" href="{{ project.url | relative_url }}">
+            Read details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          {%- if project.github -%}
+            <a class="kp-icon-link" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for {{ project.title | escape }}" title="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
           {%- endif -%}
-        </article>
-      {%- endfor -%}
-    {%- else -%}
-      <p class="ed-note-banner">
-        Detailed individual case studies (methodology, metrics, figures, and repositories) are currently being prepared. Below is an overview of key research and engineering projects from my studies.
+        </div>
+      </article>
+    {%- endfor -%}
+  {%- else -%}
+    <article class="kp-project-card" id="decentralized-bandits" data-tags="bandits research">
+      <div class="kp-project-top">
+        <span class="kp-tag">research &middot; bandits</span>
+      </div>
+      <h3 class="kp-project-title">Collaborative Learning Without Orchestration: Customized and Decentralized Bandits</h3>
+      <div class="kp-meta"><span>2025&ndash;2026 &middot; Master Data Science, Universit&eacute; de Lille</span></div>
+      <p class="kp-project-desc">
+        Research project studying customized and decentralized multi-armed bandit algorithms enabling collaborative learning across agents without central orchestration.
       </p>
+      <div class="kp-project-footer">
+        <span class="kp-muted-note">Detailed write-up coming soon</span>
+      </div>
+    </article>
 
-      <article class="post-box" id="decentralized-bandits" data-tags="bandits reinforcement-learning research">
-        <h2 class="post-title">Collaborative Learning Without Orchestration: Customized and Decentralized Bandits</h2>
-        <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
-        <p>
-          Research study on decentralized multi-armed bandit algorithms for customized collaborative learning across distributed agents without central orchestration.
-        </p>
-        <div class="taglist">
-          <span class="tag-label">Tags:</span>
-          <button type="button" class="tag tag-btn" data-filter="bandits">bandits</button>
-          <button type="button" class="tag tag-btn" data-filter="reinforcement-learning">reinforcement-learning</button>
-          <button type="button" class="tag tag-btn" data-filter="research">research</button>
-        </div>
-      </article>
+    <article class="kp-project-card" id="biodiversity-vision" data-tags="computer-vision research">
+      <div class="kp-project-top">
+        <span class="kp-tag">research &middot; computer vision</span>
+      </div>
+      <h3 class="kp-project-title">Image Analysis for Biodiversity Inventorying</h3>
+      <div class="kp-meta"><span>2025&ndash;2026 &middot; Master Data Science, Universit&eacute; de Lille</span></div>
+      <p class="kp-project-desc">
+        Research study investigating computer vision and image analysis pipelines to support biodiversity inventorying.
+      </p>
+      <div class="kp-project-footer">
+        <span class="kp-muted-note">Detailed write-up coming soon</span>
+      </div>
+    </article>
 
-      <article class="post-box" id="biodiversity-vision" data-tags="computer-vision research data-science">
-        <h2 class="post-title">Image Analysis for Biodiversity Inventorying</h2>
-        <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
-        <p>
-          Research study investigating computer vision and image analysis methods for biodiversity inventorying
-          as part of the Centrale Lille &amp; Universit&eacute; de Lille Master Data Science double degree.
-        </p>
-        <div class="taglist">
-          <span class="tag-label">Tags:</span>
-          <button type="button" class="tag tag-btn" data-filter="computer-vision">computer-vision</button>
-          <button type="button" class="tag tag-btn" data-filter="research">research</button>
-          <button type="button" class="tag tag-btn" data-filter="data-science">data-science</button>
-        </div>
-      </article>
+    <article class="kp-project-card" id="nikkei-forecasting" data-tags="time-series deep-learning">
+      <div class="kp-project-top">
+        <span class="kp-tag">time series &middot; deep learning</span>
+      </div>
+      <h3 class="kp-project-title">Stock Price Forecasting on the Nikkei 225 Index</h3>
+      <div class="kp-meta"><span>2025 &middot; Exchange Semester, Doshisha University</span></div>
+      <p class="kp-project-desc">
+        Financial time-series forecasting on the Nikkei 225 index using LSTM and LLM models.
+      </p>
+      <div class="kp-project-footer">
+        <span class="kp-muted-note">Detailed write-up coming soon</span>
+      </div>
+    </article>
 
-      <article class="post-box" id="nikkei-forecasting" data-tags="time-series deep-learning llm">
-        <h2 class="post-title">Stock Price Forecasting on the Nikkei 225 Index</h2>
-        <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
-        <p>
-          Time-series forecasting on the Nikkei 225 index leveraging <span class="small-caps">lstm</span>
-          and <span class="small-caps">llm</span> approaches during my academic exchange in Kyoto.
-        </p>
-        <div class="taglist">
-          <span class="tag-label">Tags:</span>
-          <button type="button" class="tag tag-btn" data-filter="time-series">time-series</button>
-          <button type="button" class="tag tag-btn" data-filter="deep-learning">deep-learning</button>
-          <button type="button" class="tag tag-btn" data-filter="llm">llm</button>
-        </div>
-      </article>
+    <article class="kp-project-card" id="cnn-logo-detection" data-tags="computer-vision deep-learning">
+      <div class="kp-project-top">
+        <span class="kp-tag">computer vision &middot; cnn</span>
+      </div>
+      <h3 class="kp-project-title">Logo Detection on Images using CNN Models</h3>
+      <div class="kp-meta"><span>2025 &middot; Exchange Semester, Doshisha University</span></div>
+      <p class="kp-project-desc">
+        Image-based logo detection pipeline built with convolutional neural network models for Advanced Pattern Recognition.
+      </p>
+      <div class="kp-project-footer">
+        <span class="kp-muted-note">Detailed write-up coming soon</span>
+      </div>
+    </article>
 
-      <article class="post-box" id="cnn-logo-detection" data-tags="computer-vision deep-learning">
-        <h2 class="post-title">Logo Detection on Images using <span class="small-caps">cnn</span> Models</h2>
-        <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
-        <p>
-          Image-based logo detection pipeline built with convolutional neural network (<span class="small-caps">cnn</span>)
-          models as part of Advanced Pattern Recognition coursework.
-        </p>
-        <div class="taglist">
-          <span class="tag-label">Tags:</span>
-          <button type="button" class="tag tag-btn" data-filter="computer-vision">computer-vision</button>
-          <button type="button" class="tag tag-btn" data-filter="deep-learning">deep-learning</button>
-        </div>
-      </article>
-
-      <article class="post-box" id="solar-foundry" data-tags="engineering hardware">
-        <h2 class="post-title">Fresnel-Lens Solar Foundry</h2>
-        <div class="post-date">Since 2022 &middot; Engineering Team Project &middot; &Eacute;cole Centrale de Lille</div>
-        <p>
-          Team engineering project to design and assemble a solar foundry using three Fresnel lenses
-          to focus solar radiation for thermal applications.
-        </p>
-        <div class="taglist">
-          <span class="tag-label">Tags:</span>
-          <button type="button" class="tag tag-btn" data-filter="engineering">engineering</button>
-          <button type="button" class="tag tag-btn" data-filter="hardware">hardware</button>
-        </div>
-      </article>
-    {%- endif -%}
-  </div>
-
-  <div class="archive-link-wrap">
-    <a class="archive-link" href="{{ '/' | relative_url }}">&larr; Back to Index</a>
-  </div>
+    <article class="kp-project-card" id="solar-foundry" data-tags="engineering">
+      <div class="kp-project-top">
+        <span class="kp-tag">engineering</span>
+      </div>
+      <h3 class="kp-project-title">Fresnel-Lens Solar Foundry</h3>
+      <div class="kp-meta"><span>Since 2022 &middot; &Eacute;cole Centrale de Lille</span></div>
+      <p class="kp-project-desc">
+        Team engineering project designing and assembling a solar foundry concentrating solar radiation using three Fresnel lenses.
+      </p>
+      <div class="kp-project-footer">
+        <span class="kp-muted-note">Detailed write-up coming soon</span>
+      </div>
+    </article>
+  {%- endif -%}
 </div>
 
 <script>
   (function () {
-    var filterButtons = document.querySelectorAll('#project-filters .ed-filter-btn');
-    var items = document.querySelectorAll('#projects-archive-list .post-box');
-    var inlineTagBtns = document.querySelectorAll('#projects-archive-list .tag-btn');
-
+    var buttons = document.querySelectorAll('#kp-project-filters .kp-filter-btn');
+    var cards = document.querySelectorAll('#kp-project-grid .kp-project-card');
     function applyFilter(tag) {
       var target = (tag || 'all').toLowerCase();
-      filterButtons.forEach(function (btn) {
+      buttons.forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-filter') === target);
       });
-      items.forEach(function (item) {
-        var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
-        var match = target === 'all' || tags.indexOf(target) !== -1;
-        item.style.display = match ? '' : 'none';
+      cards.forEach(function (card) {
+        var tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        card.style.display = (target === 'all' || tags.indexOf(target) !== -1) ? '' : 'none';
       });
     }
-
-    filterButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tag = btn.getAttribute('data-filter');
-        applyFilter(tag);
-        if (window.history && window.history.replaceState) {
-          var url = tag === 'all' ? window.location.pathname : window.location.pathname + '?tag=' + encodeURIComponent(tag);
-          window.history.replaceState(null, '', url);
-        }
-      });
-    });
-
-    inlineTagBtns.forEach(function (btn) {
+    buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         applyFilter(btn.getAttribute('data-filter'));
       });
     });
-
-    var params = new URLSearchParams(window.location.search);
-    var initialTag = params.get('tag');
-    if (initialTag) {
-      applyFilter(initialTag);
-    }
+    var initial = new URLSearchParams(window.location.search).get('tag');
+    if (initial) applyFilter(initial);
   })();
 </script>

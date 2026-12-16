@@ -23,12 +23,12 @@
   </head>
 
   <!-- Body -->
-  <body class="ed-body">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
-    <main id="content" class="ed-container" role="main">
+    <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% assign toc_collapse = page.toc.collapse | default: 'expanded' %}
         {% assign toc_collapse_depth = page.toc.collapse_depth | default: '' %}
@@ -59,10 +59,17 @@
             <div class="col-sm-9">{{ content }}</div>
           </div>
         {% endif %}
-      {% else %}
+      {% elsif page.hide_sidebar %}
         {{ content }}
+      {% else %}
+        <div class="kp-shell">
+          {% include profile_sidebar.liquid %}
+          <div class="kp-main">
+            {{ content }}
+          </div>
+        </div>
       {% endif %}
-    </main>
+    </div>
 
     <!-- Footer -->
     {% include footer.liquid %}
