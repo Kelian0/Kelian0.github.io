@@ -2,7 +2,7 @@
 layout: default
 title: Research & Projects
 permalink: /projects/
-description: Selected Data Science, Machine Learning, Computer Vision, and Engineering projects.
+description: Selected Data Science, Machine Learning, Reinforcement Learning, Computer Vision, and Engineering projects.
 nav: true
 nav_order: 1
 ---
@@ -11,7 +11,7 @@ nav_order: 1
   <header class="ed-page-header">
     <h1 class="ed-page-title">Research &amp; Projects</h1>
     <p class="ed-page-subtitle">
-      Selected work in machine learning, deep learning, computer vision, and applied engineering.
+      Selected work in machine learning, reinforcement learning, computer vision, and applied engineering.
     </p>
   </header>
 
@@ -37,6 +37,8 @@ nav_order: 1
         {%- endif -%}
       {%- endfor -%}
     {%- else -%}
+      <button type="button" class="ed-filter-btn" data-filter="bandits">bandits</button>
+      <button type="button" class="ed-filter-btn" data-filter="reinforcement-learning">reinforcement-learning</button>
       <button type="button" class="ed-filter-btn" data-filter="computer-vision">computer-vision</button>
       <button type="button" class="ed-filter-btn" data-filter="deep-learning">deep-learning</button>
       <button type="button" class="ed-filter-btn" data-filter="time-series">time-series</button>
@@ -87,12 +89,26 @@ nav_order: 1
       {%- endfor -%}
     {%- else -%}
       <p class="ed-note-banner">
-        Detailed individual case studies (methodology, metrics, figures, and repositories) are currently being written. Below is an overview of key projects completed during my engineering and data science studies.
+        Detailed individual case studies (methodology, metrics, figures, and repositories) are currently being prepared. Below is an overview of key research and engineering projects from my studies.
       </p>
+
+      <article class="post-box" id="decentralized-bandits" data-tags="bandits reinforcement-learning research">
+        <h2 class="post-title">Collaborative Learning Without Orchestration: Customized and Decentralized Bandits</h2>
+        <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
+        <p>
+          Research study on decentralized multi-armed bandit algorithms for customized collaborative learning across distributed agents without central orchestration.
+        </p>
+        <div class="taglist">
+          <span class="tag-label">Tags:</span>
+          <button type="button" class="tag tag-btn" data-filter="bandits">bandits</button>
+          <button type="button" class="tag tag-btn" data-filter="reinforcement-learning">reinforcement-learning</button>
+          <button type="button" class="tag tag-btn" data-filter="research">research</button>
+        </div>
+      </article>
 
       <article class="post-box" id="biodiversity-vision" data-tags="computer-vision research data-science">
         <h2 class="post-title">Image Analysis for Biodiversity Inventorying</h2>
-        <div class="post-date">2025&ndash;Present &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
+        <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
         <p>
           Research study investigating computer vision and image analysis methods for biodiversity inventorying
           as part of the Centrale Lille &amp; Universit&eacute; de Lille Master Data Science double degree.
@@ -107,7 +123,7 @@ nav_order: 1
 
       <article class="post-box" id="nikkei-forecasting" data-tags="time-series deep-learning llm">
         <h2 class="post-title">Stock Price Forecasting on the Nikkei 225 Index</h2>
-        <div class="post-date">Spring 2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
+        <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
         <p>
           Time-series forecasting on the Nikkei 225 index leveraging <span class="small-caps">lstm</span>
           and <span class="small-caps">llm</span> approaches during my academic exchange in Kyoto.
@@ -122,7 +138,7 @@ nav_order: 1
 
       <article class="post-box" id="cnn-logo-detection" data-tags="computer-vision deep-learning">
         <h2 class="post-title">Logo Detection on Images using <span class="small-caps">cnn</span> Models</h2>
-        <div class="post-date">Spring 2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
+        <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
         <p>
           Image-based logo detection pipeline built with convolutional neural network (<span class="small-caps">cnn</span>)
           models as part of Advanced Pattern Recognition coursework.
@@ -136,7 +152,7 @@ nav_order: 1
 
       <article class="post-box" id="solar-foundry" data-tags="engineering hardware">
         <h2 class="post-title">Fresnel-Lens Solar Foundry</h2>
-        <div class="post-date">2022&ndash;2025 &middot; Engineering Team Project &middot; Centrale Lille</div>
+        <div class="post-date">Since 2022 &middot; Engineering Team Project &middot; &Eacute;cole Centrale de Lille</div>
         <p>
           Team engineering project to design and assemble a solar foundry using three Fresnel lenses
           to focus solar radiation for thermal applications.

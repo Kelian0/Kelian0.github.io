@@ -41,6 +41,7 @@ nav_order: 3
       <div class="post-date">Lille, France</div>
       <p>
         Email: <a href="mailto:kelian.pons@centrale.centralelille.fr">kelian.pons@centrale.centralelille.fr</a><br>
+        LinkedIn: <a href="https://www.linkedin.com/in/k%C3%A9lian-pons-114315251" target="_blank" rel="noopener noreferrer">linkedin.com/in/k&eacute;lian-pons-114315251</a><br>
         GitHub: <a href="https://github.com/Kelian0" target="_blank" rel="noopener noreferrer">github.com/Kelian0</a>
       </p>
     </article>

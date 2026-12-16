@@ -1,18 +1,50 @@
 cv:
   name: Kélian Pons
-  label: Data Science & Engineering Student
+  label: Last-Year Master's Student · Data Science & Engineering
   email: kelian.pons@centrale.centralelille.fr
   location: Lille, France
   image: ""
-  summary: Engineering student at Centrale Lille pursuing a double degree in Master Data Science at Université de Lille, focused on machine learning, deep learning, computer vision, and signal processing.
+  summary: Dual-degree student in Engineering and Data Science at École Centrale de Lille and Université de Lille, seeking a 6-month Data Scientist internship starting in March with a strong focus on applied research and innovation.
 
   social_networks:
     - network: GitHub
       username: Kelian0
-    # - network: LinkedIn
-    #   username: your-linkedin-username
+    - network: LinkedIn
+      username: k%C3%A9lian-pons-114315251
 
   sections:
+    Experience:
+      - company: Décathlon Digital
+        position: Data Scientist Intern
+        location: Lille, France
+        start_date: 2026
+        end_date: 2026
+        summary: 4-month Data Science internship focused on optimization, survival modeling, and sequential decision-making.
+        highlights:
+          - "Combinatorial optimization and scheduling problems."
+          - "Survival analysis and customer behavior modeling."
+          - "Markov decision processes (MDP) and reinforcement learning."
+
+      - company: Future Home
+        position: Quality Engineer Intern
+        location: Lomme, France
+        start_date: 2024-02
+        end_date: 2024-07
+        summary: 6-month Quality Engineering internship.
+        highlights:
+          - "Updated and maintained the supplier database."
+          - "Ensured compliance with European regulations."
+
+      - company: CNPE Cruas-Meysse (Nuclear Power Plant)
+        position: Engineering Support
+        location: Cruas-Meysse, France
+        start_date: 2023-02
+        end_date: 2023-03
+        summary: 1-month industrial engineering support placement.
+        highlights:
+          - "Drafted and submitted work requests for non-compliant equipment."
+          - "Assisted engineers with various technical tasks."
+
     Education:
       - institution: Université de Lille & Centrale Lille
         location: Lille, France
@@ -22,6 +54,7 @@ cv:
         end_date: present
         courses: "Machine Learning, Deep Learning, Statistics, Probability, Mathematics, Optimization, Databases, Algorithms and Complexity"
         highlights:
+          - "Research project: Collaborative Learning Without Orchestration — Customized and Decentralized Bandits."
           - "Research project: Study on image analysis for biodiversity inventorying."
 
       - institution: Doshisha University
@@ -35,12 +68,12 @@ cv:
           - "Stock price forecasting on the Nikkei 225 index using LSTM and LLM models."
           - "Logo detection on images using CNN models."
 
-      - institution: Centrale Lille
+      - institution: École Centrale de Lille
         location: Lille, France
         area: General Engineering
         studyType: Engineering Degree (Diplôme d'Ingénieur)
         start_date: 2022-09
-        end_date: 2025-09
+        end_date: present
         courses: "Data Science, Project Management, Embedded Systems, CAD, Telecommunications Systems, Signal Processing, Aerodynamics"
         highlights:
           - "Team solar oven project: designed and assembled a solar foundry using 3 Fresnel lenses."
@@ -52,7 +85,7 @@ cv:
         start_date: 2020-09
         end_date: 2022-07
         highlights:
-          - "2-year intensive undergraduate studies preparing for nationwide competitive examinations for French engineering schools."
+          - "2-year advanced undergraduate studies in Mathematics and Physics preparing for the nationwide competitive examinations for French engineering schools."
 
       - institution: Lycée Xavier Mallet
         location: Le Teil, France
@@ -63,25 +96,6 @@ cv:
         highlights:
           - "Graduated with honors."
 
-    Experience:
-      - company: Future Home
-        position: Quality Engineer Intern
-        location: Lomme, France
-        start_date: 2024-02
-        end_date: 2024-07
-        highlights:
-          - "Updated and maintained the supplier database."
-          - "Ensured compliance with European regulations."
-
-      - company: CNPE Cruas-Meysse (Nuclear Power Plant)
-        position: Engineering Support
-        location: Cruas-Meysse, France
-        start_date: 2023-02
-        end_date: 2023-03
-        highlights:
-          - "Drafted and submitted work requests for non-compliant equipment."
-          - "Assisted engineers with various technical tasks."
-
     Volunteer:
       - company: WWOOF (World Wide Opportunities on Organic Farms)
         position: Agricultural & Hospitality Volunteer
@@ -91,3 +105,31 @@ cv:
         highlights:
           - "Planting, harvesting, and washing fruit and vegetables; animal care."
           - "Restaurant assistance: dishwashing, cleaning, and maintenance of premises."
+
+    Skills:
+      - name: Python & ML Ecosystem
+        icon: fa-solid fa-code
+        keywords: "Python, NumPy, Pandas, scikit-learn, PyTorch, Matplotlib, Jupyter"
+
+      - name: Systems, Data & Tooling
+        icon: fa-solid fa-terminal
+        keywords: "SQL, C, Docker, Git, GitHub, LaTeX"
+
+      - name: Research & Modeling Domains
+        icon: fa-solid fa-diagram-project
+        keywords: "Reinforcement Learning, Markov Decision Processes, Multi-Armed Bandits, Combinatorial Optimization, Survival Analysis, Computer Vision, Time-Series Forecasting, Signal Processing"
+
+    Languages:
+      - name: French
+        summary: "Native language"
+
+      - name: English
+        summary: "Fluent — TOEIC 940/990 (C1)"
+
+      - name: Japanese
+        summary: "Beginner"
+
+    Interests:
+      - name: Personal Interests
+        icon: fa-solid fa-compass
+        keywords: "Hiking, Climbing, Music (Guitar), Cooking, Retrogaming"

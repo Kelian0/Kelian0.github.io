@@ -16,7 +16,7 @@ permalink: /
       >
       <div class="intro-headings">
         <span class="intro-name">{{ site.first_name }} {{ site.last_name }}.</span>
-        <span class="intro-role">M.Sc. Data Science &middot; Engineering Student</span>
+        <span class="intro-role">Last-Year Master&rsquo;s Student &middot; Data Science</span>
         <span class="intro-location">Lille, France</span>
       </div>
     </div>
@@ -24,11 +24,15 @@ permalink: /
     <hr class="ed-rule">
 
     <p class="intro-bio">
-      Engineering student at <strong>Centrale Lille</strong> pursuing a double degree in
-      <strong>Master Data Science</strong> at <strong>Universit&eacute; de Lille</strong>.
-      My academic and engineering work spans machine learning, deep learning, computer vision,
-      and signal processing &mdash; enriched by an exchange semester at
-      <strong>Doshisha University</strong> in Kyoto and hands-on industrial internships.
+      Pursuing a dual degree in <strong>Engineering</strong> and <strong>Data Science</strong> at
+      <strong>&Eacute;cole Centrale de Lille</strong> and <strong>Universit&eacute; de Lille</strong>,
+      with an exchange semester at <strong>Doshisha University</strong> (Kyoto) and Data Science
+      experience at <strong>D&eacute;cathlon Digital</strong>.
+    </p>
+
+    <p class="intro-availability">
+      Looking for a <strong>6-month Data Scientist internship starting in March</strong>, with a
+      strong focus on applied research and innovation.
     </p>
 
     <nav class="index-nav" aria-label="Section shortcuts">
@@ -36,7 +40,10 @@ permalink: /
         <li><a href="{{ '/projects/' | relative_url }}">Research &amp; Projects</a></li>
         <li><a href="{{ '/#experience' | relative_url }}">Experience</a></li>
         <li><a href="{{ '/cv/' | relative_url }}">Curriculum Vitae</a></li>
-        <li><a href="{{ '/resources/' | relative_url }}">Resources &amp; Business Card</a></li>
+        <li><a href="{{ '/resources/' | relative_url }}">Resources &amp; Card</a></li>
+        {%- if site.data.socials.linkedin_username -%}
+          <li><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        {%- endif -%}
         {%- if site.data.socials.github_username -%}
           <li><a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         {%- endif -%}
@@ -91,9 +98,29 @@ permalink: /
       {%- else -%}
         <article class="post-box">
           <h2 class="post-title">
+            <a href="{{ '/projects/#decentralized-bandits' | relative_url }}">Collaborative Learning Without Orchestration: Customized and Decentralized Bandits</a>
+          </h2>
+          <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
+          <p>
+            Research study on decentralized multi-armed bandit algorithms enabling customized
+            collaborative learning across agents without a central orchestrator.
+          </p>
+          <div class="post-meta-row">
+            <span class="status-note">Full write-up in preparation</span>
+          </div>
+          <div class="taglist">
+            <span class="tag-label">Tags:</span>
+            <a class="tag" href="{{ '/projects/?tag=bandits' | relative_url }}">bandits</a>
+            <a class="tag" href="{{ '/projects/?tag=reinforcement-learning' | relative_url }}">reinforcement-learning</a>
+            <a class="tag" href="{{ '/projects/?tag=research' | relative_url }}">research</a>
+          </div>
+        </article>
+
+        <article class="post-box">
+          <h2 class="post-title">
             <a href="{{ '/projects/#biodiversity-vision' | relative_url }}">Image Analysis for Biodiversity Inventorying</a>
           </h2>
-          <div class="post-date">2025&ndash;Present &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
+          <div class="post-date">2025&ndash;2026 &middot; Research Project &middot; Master Data Science, Universit&eacute; de Lille</div>
           <p>
             Research study applying computer vision and image analysis techniques to support
             automated biodiversity inventorying as part of the Centrale Lille &amp; Universit&eacute; de Lille
@@ -114,11 +141,11 @@ permalink: /
           <h2 class="post-title">
             <a href="{{ '/projects/#nikkei-forecasting' | relative_url }}">Stock Price Forecasting on the Nikkei 225 Index</a>
           </h2>
-          <div class="post-date">Spring 2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
+          <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
           <p>
             Financial time-series forecasting on the Nikkei 225 index combining
             <span class="small-caps">lstm</span> neural architectures with
-            <span class="small-caps">llm</span>-based signals as part of coursework in
+            <span class="small-caps">llm</span>-based signals during coursework in
             Advanced Statistical Finance and Pattern Recognition.
           </p>
           <div class="post-meta-row">
@@ -136,11 +163,10 @@ permalink: /
           <h2 class="post-title">
             <a href="{{ '/projects/#cnn-logo-detection' | relative_url }}">Logo Detection on Images using <span class="small-caps">cnn</span> Models</a>
           </h2>
-          <div class="post-date">Spring 2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
+          <div class="post-date">2025 &middot; Exchange Semester &middot; Doshisha University, Kyoto</div>
           <p>
-            Visual object and brand-logo detection pipeline trained and evaluated with
-            convolutional neural networks (<span class="small-caps">cnn</span>) for
-            pattern recognition in real-world imagery.
+            Visual object and brand-logo detection pipeline built with convolutional neural
+            networks (<span class="small-caps">cnn</span>) for pattern recognition on real-world imagery.
           </p>
           <div class="post-meta-row">
             <span class="status-note">Full write-up in preparation</span>
@@ -156,7 +182,7 @@ permalink: /
           <h2 class="post-title">
             <a href="{{ '/projects/#solar-foundry' | relative_url }}">Fresnel-Lens Solar Foundry</a>
           </h2>
-          <div class="post-date">2022&ndash;2025 &middot; Engineering Team Project &middot; Centrale Lille</div>
+          <div class="post-date">Since 2022 &middot; Engineering Team Project &middot; &Eacute;cole Centrale de Lille</div>
           <p>
             Collaborative mechanical and optical engineering project to design, prototype,
             and assemble a solar foundry concentrating thermal energy with three Fresnel lenses.
@@ -178,7 +204,7 @@ permalink: /
     </div>
   </section>
 
-  <!-- Left Column, Row 2: Experience & Education -->
+  <!-- Left Column, Row 2: Experience, Education & Technical Stack -->
   <section class="notes-col" id="experience" aria-labelledby="experience-heading">
     <h1 class="tag-block-heading" id="experience-heading">Experience</h1>
 
@@ -190,10 +216,19 @@ permalink: /
             <a href="{{ '/cv/#experience' | relative_url }}">{{ item.position | escape }} &mdash; {{ item.company | escape }}</a>
           </h2>
           <div class="post-date">
-            {{ item.start_date }}{% if item.end_date %} &ndash; {{ item.end_date }}{% endif %}{% if item.location %} &middot; {{ item.location | escape }}{% endif %}
+            {%- if item.start_date == item.end_date -%}
+              {{ item.start_date }}
+            {%- else -%}
+              {{ item.start_date }}{% if item.end_date %} &ndash; {{ item.end_date }}{% endif %}
+            {%- endif -%}
+            {%- if item.location %} &middot; {{ item.location | escape }}{% endif -%}
           </div>
           {%- if item.highlights and item.highlights.size > 0 -%}
-            <p>{{ item.highlights | join: " " | escape }}</p>
+            <ul class="ed-exp-list">
+              {%- for bullet in item.highlights -%}
+                <li>{{ bullet | escape }}</li>
+              {%- endfor -%}
+            </ul>
           {%- endif -%}
         </article>
       {%- endfor -%}
@@ -226,6 +261,22 @@ permalink: /
         </article>
       {%- endfor -%}
     </div>
+
+    <h1 class="tag-block-heading ed-sub-heading" id="skills">Tools &amp; Languages</h1>
+    <dl class="ed-meta-list">
+      {%- for skill in cv_sections.Skills limit: 2 -%}
+        <dt>{{ skill.name | escape }}</dt>
+        <dd>{{ skill.keywords | escape }}</dd>
+      {%- endfor -%}
+      {%- if cv_sections.Languages and cv_sections.Languages.size > 0 -%}
+        <dt>Languages</dt>
+        <dd>
+          {%- for lang in cv_sections.Languages -%}
+            {{ lang.name | escape }} ({{ lang.summary | escape }}){% unless forloop.last %} &middot; {% endunless %}
+          {%- endfor -%}
+        </dd>
+      {%- endif -%}
+    </dl>
 
     <div class="archive-link-wrap">
       <a class="archive-link" href="{{ '/cv/' | relative_url }}">Full Curriculum Vitae &rarr;</a>

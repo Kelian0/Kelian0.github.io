@@ -9,7 +9,7 @@ last_name: Pons
 contact_note: >
   Feel free to reach out via email or connect on GitHub.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal website and portfolio of Kélian Pons — Engineering student at Centrale Lille and Master in Data Science student at Université de Lille.
+  Personal website and portfolio of Kélian Pons — Last-year Master's student in Data Science & Engineering at École Centrale de Lille and Université de Lille.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
