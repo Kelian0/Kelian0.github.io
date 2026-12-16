@@ -22,20 +22,19 @@ permalink: /
     <a class="kp-btn kp-btn-primary" href="{{ '/projects/' | relative_url }}">
       <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Explore Projects
     </a>
-    <a class="kp-btn kp-btn-secondary" href="{{ '/cv/' | relative_url }}">
-      <i class="fa-regular fa-file-lines" aria-hidden="true"></i> Full CV
-    </a>
-    <a class="kp-btn kp-btn-secondary" href="{{ '/resources/' | relative_url }}">
-      <i class="fa-regular fa-id-card" aria-hidden="true"></i> Resources
-    </a>
     {%- if site.data.socials.linkedin_username -%}
-      <a class="kp-btn kp-btn-ghost" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">
+      <a class="kp-btn kp-btn-secondary" href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
       </a>
     {%- endif -%}
     {%- if site.data.socials.github_username -%}
-      <a class="kp-btn kp-btn-ghost" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">
+      <a class="kp-btn kp-btn-secondary" href="https://github.com/{{ site.data.socials.github_username }}" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+      </a>
+    {%- endif -%}
+    {%- if site.data.socials.email -%}
+      <a class="kp-btn kp-btn-ghost" href="mailto:{{ site.data.socials.email }}">
+        <i class="fa-regular fa-envelope" aria-hidden="true"></i> Email
       </a>
     {%- endif -%}
   </div>
