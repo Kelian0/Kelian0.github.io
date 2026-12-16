@@ -7,7 +7,7 @@ subtitle: Engineering Student at <a href="https://centralelille.fr/">Centrale Li
 profile:
   align: right
   image: prof_pic.png
-  image_circular: true # crops the image to make it circular
+  image_circular: false # crisp rectangular portrait instead of circular crop
   more_info: >
     <p>Lille, France</p>
     <p><a href="mailto:kelian.pons@centrale.centralelille.fr">kelian.pons@centrale.centralelille.fr</a></p>

@@ -1,0 +1,180 @@
+/*******************************************************************************
+ * Warm Editorial Typography & Crisp Low-Radius Geometry
+ ******************************************************************************/
+
+:root {
+  --font-editorial-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-editorial-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-editorial-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-crisp: 2px;
+}
+
+// ----------------------------------------------------------------------------
+// Typography
+// ----------------------------------------------------------------------------
+
+body {
+  font-family: var(--font-editorial-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.post-title,
+.navbar-brand {
+  font-family: var(--font-editorial-serif);
+  letter-spacing: -0.015em;
+}
+
+.post-header .post-title {
+  font-weight: 600;
+}
+
+.post-header .desc {
+  color: var(--global-text-color-light);
+}
+
+code,
+pre,
+.profile .more-info,
+.date-column,
+.badge {
+  font-family: var(--font-editorial-mono);
+}
+
+// Crisp, editorial link underline instead of default harsh line
+article a,
+.post a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+// ----------------------------------------------------------------------------
+// Sharper, Less-Rounded Geometry Across Components
+// ----------------------------------------------------------------------------
+
+.card,
+.btn,
+.badge,
+.form-control,
+.dropdown-menu,
+.list-group,
+.list-group-item,
+.rounded,
+.rounded-sm,
+.rounded-md,
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.img-fluid,
+.profile img,
+.projects .card,
+.projects .card img,
+.cv .card,
+pre,
+code,
+blockquote {
+  border-radius: var(--radius-crisp) !important;
+}
+
+// ----------------------------------------------------------------------------
+// Grounded Cards & Subtle Hover (no floaty SaaS drop-shadows)
+// ----------------------------------------------------------------------------
+
+.card,
+.cv .card,
+.projects .card {
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  box-shadow: none;
+}
+
+.z-depth-1,
+.z-depth-2 {
+  box-shadow: none !important;
+  border: 1px solid var(--global-divider-color);
+}
+
+.hoverable {
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.hoverable:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--global-theme-color);
+}
+
+// ----------------------------------------------------------------------------
+// Navbar & Profile Refinement
+// ----------------------------------------------------------------------------
+
+.navbar {
+  opacity: 0.98;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 600;
+  border-bottom: 2px solid var(--global-theme-color);
+}
+
+.profile img {
+  border: 1px solid var(--global-divider-color);
+}
+
+.profile .more-info {
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+  line-height: 1.55;
+  margin-top: 0.65rem;
+}
+
+// ----------------------------------------------------------------------------
+// CV & Projects Polish
+// ----------------------------------------------------------------------------
+
+.cv .card {
+  margin-bottom: 1.5rem;
+}
+
+.cv .card .card-title {
+  font-family: var(--font-editorial-serif);
+  font-weight: 600;
+  border-bottom: 1px solid var(--global-divider-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.cv .card .list-group-item .badge {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.25rem 0.5rem;
+}
+
+.projects h2.category {
+  font-family: var(--font-editorial-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--global-text-color-light);
+  border-bottom: 1px solid var(--global-divider-color);
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  text-transform: capitalize;
+}
+
+blockquote {
+  border-left: 3px solid var(--global-theme-color);
+  background-color: var(--global-card-bg-color);
+  font-size: 1.05rem;
+}
+
+footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+  color: var(--global-text-color-light);
+}

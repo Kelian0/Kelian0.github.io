@@ -1,0 +1,198 @@
+/*******************************************************************************
+ * Warm Editorial Light & Dark Themes
+ * Overrides al_folio_core's default cold purple/cyan palette with warm paper,
+ * terracotta/sienna, and espresso tones.
+ ******************************************************************************/
+@use "variables" as v;
+
+:root {
+  color-scheme: light;
+  --global-bg-color: #faf7f2;
+  --global-code-bg-color: #f1eae0;
+  --global-text-color: #231f1a;
+  --global-text-color-light: #6d6459;
+  --global-theme-color: #b3542d;
+  --global-hover-color: #8f3f1e;
+  --global-hover-text-color: #fffdf9;
+  --global-footer-bg-color: #231f1a;
+  --global-footer-text-color: #d6cec2;
+  --global-footer-link-color: #faf7f2;
+  --global-distill-app-color: #6d6459;
+  --global-divider-color: #e4dcd0;
+  --global-card-bg-color: #fffdf9;
+  --global-highlight-color: #9e3d24;
+  --global-back-to-top-bg-color: rgba(35, 31, 26, 0.72);
+  --global-back-to-top-text-color: #faf7f2;
+  --global-newsletter-bg-color: #fffdf9;
+  --global-newsletter-text-color: #231f1a;
+
+  --global-tip-block: #4b7a5b;
+  --global-tip-block-bg: #eef4ef;
+  --global-tip-block-text: #274332;
+  --global-tip-block-title: #3b6349;
+  --global-warning-block: #c48a2b;
+  --global-warning-block-bg: #fbf4e4;
+  --global-warning-block-text: #5d4111;
+  --global-warning-block-title: #966618;
+  --global-danger-block: #a63d2f;
+  --global-danger-block-bg: #f9ebe8;
+  --global-danger-block-text: #5c1f17;
+  --global-danger-block-title: #8e3124;
+
+  #light-toggle-system {
+    display: inline-block;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: v.$back-to-top-bottom;
+    right: v.$back-to-top-right;
+    height: v.$back-to-top-height;
+    width: v.$back-to-top-width;
+    z-index: v.$back-to-top-z-index;
+    border-radius: 2px;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: #171513;
+  --global-code-bg-color: #25211d;
+  --global-text-color: #ede7de;
+  --global-text-color-light: #a69c8e;
+  --global-theme-color: #d98a5f;
+  --global-hover-color: #e8a57e;
+  --global-hover-text-color: #171513;
+  --global-footer-bg-color: #1f1c19;
+  --global-footer-text-color: #a69c8e;
+  --global-footer-link-color: #ede7de;
+  --global-distill-app-color: #a69c8e;
+  --global-divider-color: #302b26;
+  --global-card-bg-color: #1f1c19;
+  --global-highlight-color: #e07a5f;
+  --global-back-to-top-bg-color: rgba(237, 231, 222, 0.16);
+  --global-back-to-top-text-color: #ede7de;
+  --global-newsletter-bg-color: #1f1c19;
+  --global-newsletter-text-color: #ede7de;
+
+  --global-tip-block: #6ea07f;
+  --global-tip-block-bg: #1e2d23;
+  --global-tip-block-text: #d5eadc;
+  --global-tip-block-title: #97c7a7;
+  --global-warning-block: #d9a441;
+  --global-warning-block-bg: #2e2618;
+  --global-warning-block-text: #f3e2be;
+  --global-warning-block-title: #e6bc68;
+  --global-danger-block: #cf6759;
+  --global-danger-block-bg: #2f1c1a;
+  --global-danger-block-text: #f4d0cb;
+  --global-danger-block-title: #e08a7e;
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: inline-block;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}
+
+html[data-theme-setting="light"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: inline-block;
+  }
+}
+
+.fa-half-sun-moon {
+  position: relative;
+  display: inline-block;
+
+  --fa-font: var(--fa-font-solid);
+  speak: none;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  width: 1em;
+  height: 1em;
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -0.5px;
+  bottom: -0.5px;
+  text-align: center;
+  line-height: 1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  font: var(--fa-font);
+}
+
+/* Left half: MOON */
+.fa-half-sun-moon::before {
+  content: "\f111";
+  color: var(--global-text-color);
+  clip-path: polygon(0 0, calc(50% - 0.5px) 0, calc(50% - 0.5px) 100%, 0 100%);
+}
+
+/* Right half: SUN */
+.fa-half-sun-moon::after {
+  content: "\f185";
+  color: var(--global-text-color);
+  clip-path: polygon(calc(50% + 0.5px) 0, 100% 0, 100% 100%, calc(50% + 0.5px) 100%);
+  right: -1.5px;
+  transform: translateX(-1px);
+}
+
+#light-toggle:hover .fa-half-sun-moon::before,
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--global-theme-color);
+}
