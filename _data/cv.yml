@@ -25,6 +25,15 @@ cv:
           - "Survival analysis and customer behavior modeling."
           - "Markov decision processes (MDP) and reinforcement learning."
 
+      - company: Private Tutoring
+        position: Private Tutor — Mathematics & Physics (CPGE)
+        location: Lille, France
+        start_date: 2025
+        end_date: present
+        summary: 2 years of private tutoring in Mathematics and Physics for post-baccalaureate CPGE students.
+        highlights:
+          - "Mathematics and Physics tutoring with personalized exercises and lessons."
+
       - company: Future Home
         position: Quality Engineer Intern
         location: Lomme, France
@@ -80,7 +89,6 @@ cv:
 
       - institution: Lycée La Martinière Monplaisir
         location: Lyon, France
-        area: Mathematics & Physics
         studyType: Preparatory Class for Engineering Schools (CPGE)
         start_date: 2020-09
         end_date: 2022-07

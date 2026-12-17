@@ -1,0 +1,92 @@
+---
+layout: default
+---
+
+<article class="kp-project-detail">
+  <nav class="kp-breadcrumb" aria-label="Back to projects">
+    <a class="kp-back-link" href="{{ '/projects/' | relative_url }}">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects
+    </a>
+  </nav>
+
+  <header class="kp-project-header">
+    <div class="kp-project-header-top">
+      {%- if page.category -%}
+        <span class="kp-tag">{{ page.category | escape }}</span>
+      {%- endif -%}
+      {%- if page.period or page.context -%}
+        <span class="kp-project-header-meta">
+          {{ page.period | escape }}{% if page.period and page.context %} &middot; {% endif %}{{ page.context | escape }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    <h1 class="kp-project-page-title">{{ page.title | escape }}</h1>
+
+    {%- if page.description -%}
+      <p class="kp-project-lead">{{ page.description | escape }}</p>
+    {%- endif -%}
+
+    {%- assign has_repos = false -%}
+    {%- if page.github_repos and page.github_repos.size > 0 -%}
+      {%- assign has_repos = true -%}
+    {%- elsif page.github -%}
+      {%- assign has_repos = true -%}
+    {%- endif -%}
+
+    {%- if has_repos or page.report -%}
+      <div class="kp-actions kp-project-actions">
+        {%- if page.github_repos and page.github_repos.size > 0 -%}
+          {%- for repo in page.github_repos -%}
+            <a
+              class="kp-btn {% if forloop.first %}kp-btn-primary{% else %}kp-btn-secondary{% endif %}"
+              href="{{ repo.url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>{{ repo.label | escape }}</span>
+            </a>
+          {%- endfor -%}
+        {%- elsif page.github -%}
+          <a
+            class="kp-btn kp-btn-primary"
+            href="{{ page.github }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>View on GitHub</span>
+          </a>
+        {%- endif -%}
+
+        {%- if page.report -%}
+          <a
+            class="kp-btn kp-btn-secondary"
+            href="{{ page.report }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
+            <span>{{ page.report_label | default: "Report" | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if page.tags and page.tags.size > 0 -%}
+      <div class="kp-project-tags" aria-label="Project tags">
+        {%- for tag in page.tags -%}
+          {%- assign slug = tag | slugify -%}
+          <a class="kp-filter-btn" href="{{ '/projects/?tag=' | append: slug | relative_url }}">
+            {{ slug }}
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </header>
+
+  <div class="kp-project-article">
+    {{ content }}
+  </div>
+</article>

@@ -9,7 +9,7 @@ permalink: /
     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
     <span>&Eacute;cole Centrale de Lille &middot; Universit&eacute; de Lille</span>
   </div>
-  <h1 class="kp-hero-title">Hi, I&rsquo;m K&eacute;lian Pons</h1>
+  <h1 class="kp-hero-title">K&eacute;lian Pons</h1>
   <p class="kp-hero-summary">
     Last-year Master&rsquo;s student pursuing a dual degree in <strong>Engineering</strong> and
     <strong>Data Science</strong> at <strong>&Eacute;cole Centrale de Lille</strong> and
@@ -40,6 +40,7 @@ permalink: /
   </div>
 </section>
 
+{%- assign featured_projects = site.data.projects | where: "featured", true -%}
 {%- assign sorted_projects = site.projects | sort: "importance" -%}
 
 <section class="kp-section" id="projects">
@@ -53,105 +54,17 @@ permalink: /
     </a>
   </div>
 
-  {%- if sorted_projects.size > 0 -%}
-    <div class="kp-project-grid">
-      {%- for project in sorted_projects limit: 4 -%}
-        <article class="kp-project-card">
-          <div class="kp-project-top">
-            {%- if project.category -%}
-              <span class="kp-tag">{{ project.category | escape }}</span>
-            {%- endif -%}
-          </div>
-          <h3 class="kp-project-title">
-            <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
-          </h3>
-          {%- if project.description -%}
-            <p class="kp-project-desc">{{ project.description | escape }}</p>
-          {%- endif -%}
-          <div class="kp-project-footer">
-            <a class="kp-inline-link" href="{{ project.url | relative_url }}">
-              Read details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            {%- if project.github -%}
-              <a class="kp-icon-link" href="{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for {{ project.title | escape }}" title="GitHub">
-                <i class="fa-brands fa-github" aria-hidden="true"></i>
-              </a>
-            {%- endif -%}
-          </div>
-        </article>
+  <div class="kp-project-grid">
+    {%- if featured_projects and featured_projects.size > 0 -%}
+      {%- for project in featured_projects limit: 4 -%}
+        {% include project_card.liquid project=project variant="home" %}
       {%- endfor -%}
-    </div>
-  {%- else -%}
-    <div class="kp-project-grid">
-      <article class="kp-project-card">
-        <div class="kp-project-top">
-          <span class="kp-tag">research &middot; bandits</span>
-        </div>
-        <h3 class="kp-project-title">
-          <a href="{{ '/projects/#decentralized-bandits' | relative_url }}">Collaborative Learning Without Orchestration: Decentralized Bandits</a>
-        </h3>
-        <p class="kp-project-desc">
-          Research project on customized and decentralized multi-armed bandit algorithms at Universit&eacute; de Lille.
-        </p>
-        <div class="kp-project-footer">
-          <a class="kp-inline-link" href="{{ '/projects/#decentralized-bandits' | relative_url }}">
-            Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="kp-project-card">
-        <div class="kp-project-top">
-          <span class="kp-tag">research &middot; computer vision</span>
-        </div>
-        <h3 class="kp-project-title">
-          <a href="{{ '/projects/#biodiversity-vision' | relative_url }}">Image Analysis for Biodiversity Inventorying</a>
-        </h3>
-        <p class="kp-project-desc">
-          Research study applying image analysis and computer vision methods to biodiversity inventorying.
-        </p>
-        <div class="kp-project-footer">
-          <a class="kp-inline-link" href="{{ '/projects/#biodiversity-vision' | relative_url }}">
-            Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="kp-project-card">
-        <div class="kp-project-top">
-          <span class="kp-tag">time series &middot; deep learning</span>
-        </div>
-        <h3 class="kp-project-title">
-          <a href="{{ '/projects/#nikkei-forecasting' | relative_url }}">Stock Price Forecasting on the Nikkei 225 Index</a>
-        </h3>
-        <p class="kp-project-desc">
-          Financial forecasting using LSTM and LLM models during my exchange semester at Doshisha University, Kyoto.
-        </p>
-        <div class="kp-project-footer">
-          <a class="kp-inline-link" href="{{ '/projects/#nikkei-forecasting' | relative_url }}">
-            Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-
-      <article class="kp-project-card">
-        <div class="kp-project-top">
-          <span class="kp-tag">computer vision &middot; cnn</span>
-        </div>
-        <h3 class="kp-project-title">
-          <a href="{{ '/projects/#cnn-logo-detection' | relative_url }}">Logo Detection on Images using CNN Models</a>
-        </h3>
-        <p class="kp-project-desc">
-          Convolutional neural network pipeline for image-based logo detection at Doshisha University.
-        </p>
-        <div class="kp-project-footer">
-          <a class="kp-inline-link" href="{{ '/projects/#cnn-logo-detection' | relative_url }}">
-            Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-    </div>
-  {%- endif -%}
+    {%- else -%}
+      {%- for project in sorted_projects limit: 4 -%}
+        {% include project_card.liquid project=project variant="home" %}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
 </section>
 
 {%- assign cv_sections = site.data.cv.cv.sections -%}

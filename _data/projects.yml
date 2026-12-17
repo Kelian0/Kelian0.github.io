@@ -1,0 +1,70 @@
+- id: decentralized-bandits
+  title: "Collaborative Learning Without Orchestration: Customized and Decentralized Bandits"
+  home_title: "Collaborative Learning Without Orchestration: Decentralized Bandits"
+  period: "2025–2026"
+  context: "Master Data Science, Université de Lille"
+  category: "research · bandits"
+  tags:
+    - bandits
+    - research
+  featured: true
+  detail_url: /projects/decentralized-bandits/
+  description: "Research project studying customized and decentralized multi-armed bandit algorithms enabling collaborative learning across agents without central orchestration."
+  home_description: "Research project on customized and decentralized multi-armed bandit algorithms at Université de Lille."
+
+- id: biodiversity-vision
+  title: "Image Analysis for Biodiversity Inventorying"
+  period: "2025–2026"
+  context: "Master Data Science, Université de Lille"
+  category: "research · computer vision"
+  tags:
+    - computer-vision
+    - deep-learning
+    - research
+  featured: true
+  detail_url: /projects/biodiversity-image-analysis/
+  description: "QGIS 3.x plugin for aerial semantic segmentation using IGN's pretrained FLAIR-1 ResNet-34 U-Net (RGB/RGBI) — featuring automated micromamba setup, class exclusion/grouping, vector masking, and land-cover histograms."
+  home_description: "QGIS 3.x plugin automating IGN FLAIR-1 ResNet-34 U-Net semantic segmentation on aerial orthophotos for biodiversity monitoring."
+  github_repos:
+    - label: "Plugin-QGIS-semantic_segmentation"
+      url: "https://github.com/Kelian0/Plugin-QGIS-semantic_segmentation"
+
+- id: nikkei-forecasting
+  title: "Stock Price Forecasting on the Nikkei 225 Index"
+  period: "2025"
+  context: "Exchange Semester, Doshisha University"
+  category: "time series · deep learning"
+  tags:
+    - time-series
+    - deep-learning
+  featured: true
+  detail_url: /projects/nikkei-forecasting/
+  description: "Financial time-series forecasting on the Nikkei 225 index using LSTM and LLM models."
+  home_description: "Financial forecasting using LSTM and LLM models during my exchange semester at Doshisha University, Kyoto."
+
+- id: cnn-logo-detection
+  title: "Logo Detection on Images using CNN Models"
+  period: "2025"
+  context: "Exchange Semester, Doshisha University"
+  category: "computer vision · cnn"
+  tags:
+    - computer-vision
+    - deep-learning
+  featured: true
+  detail_url: /projects/doshisha-logo-detection/
+  description: "R-CNN-style Doshisha University logo detector combining OpenCV Selective Search proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier."
+  home_description: "Doshisha logo detection pipeline combining Selective Search, pretrained ResNet-18 features, and a linear SVM at Doshisha University."
+  github_repos:
+    - label: "doshisha-logo-detection"
+      url: "https://github.com/Kelian0/doshisha-logo-detection"
+
+- id: solar-foundry
+  title: "Fresnel-Lens Solar Foundry"
+  period: "Since 2022"
+  context: "École Centrale de Lille"
+  category: "engineering"
+  tags:
+    - engineering
+  featured: false
+  detail_url: /projects/solar-foundry/
+  description: "Team engineering project designing and assembling a solar foundry concentrating solar radiation using three Fresnel lenses."

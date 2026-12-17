@@ -1,0 +1,92 @@
+{%- assign project = include.project -%}
+{%- assign variant = include.variant | default: "projects" -%}
+{%- assign detail_link = project.detail_url | default: project.url -%}
+{%- if variant == "home" and project.home_title -%}
+  {%- assign card_title = project.home_title -%}
+{%- else -%}
+  {%- assign card_title = project.title -%}
+{%- endif -%}
+{%- if variant == "home" and project.home_description -%}
+  {%- assign card_desc = project.home_description -%}
+{%- else -%}
+  {%- assign card_desc = project.description -%}
+{%- endif -%}
+{%- capture tag_slugs -%}{% for tag in project.tags %}{{ tag | slugify }} {% endfor %}{%- endcapture -%}
+
+<article
+  class="kp-project-card"
+  {%- if variant == "projects" and project.id %} id="{{ project.id | escape }}"{% endif -%}
+  {%- if variant == "projects" %} data-tags="{{ tag_slugs | strip }}"{% endif -%}
+>
+  <div class="kp-project-top">
+    {%- if project.category -%}
+      <span class="kp-tag">{{ project.category | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h3 class="kp-project-title">
+    {%- if detail_link -%}
+      <a href="{{ detail_link | relative_url }}">{{ card_title | escape }}</a>
+    {%- elsif variant == "home" and project.id -%}
+      <a href="{{ '/projects/#' | append: project.id | relative_url }}">{{ card_title | escape }}</a>
+    {%- else -%}
+      {{ card_title | escape }}
+    {%- endif -%}
+  </h3>
+
+  {%- if variant == "projects" -%}
+    {%- if project.period or project.context -%}
+      <div class="kp-meta">
+        <span>{{ project.period | escape }}{% if project.period and project.context %} &middot; {% endif %}{{ project.context | escape }}</span>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if card_desc -%}
+    <p class="kp-project-desc">{{ card_desc | escape }}</p>
+  {%- endif -%}
+
+  {%- if project.github_repos and project.github_repos.size > 0 -%}
+    <div class="kp-repo-links" aria-label="GitHub repositories">
+      {%- for repo in project.github_repos -%}
+        <a
+          class="kp-repo-pill"
+          href="{{ repo.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open {{ repo.label | escape }} on GitHub"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>{{ repo.label | escape }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- elsif project.github -%}
+    <div class="kp-repo-links" aria-label="GitHub repository">
+      <a
+        class="kp-repo-pill"
+        href="{{ project.github }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub repository for {{ card_title | escape }}"
+      >
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span>GitHub</span>
+      </a>
+    </div>
+  {%- endif -%}
+
+  <div class="kp-project-footer">
+    {%- if detail_link -%}
+      <a class="kp-inline-link" href="{{ detail_link | relative_url }}">
+        Read details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    {%- elsif variant == "home" and project.id -%}
+      <a class="kp-inline-link" href="{{ '/projects/#' | append: project.id | relative_url }}">
+        Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    {%- else -%}
+      <span class="kp-muted-note">Detailed write-up coming soon</span>
+    {%- endif -%}
+  </div>
+</article>
