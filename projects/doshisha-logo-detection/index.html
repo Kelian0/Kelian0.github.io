@@ -1,0 +1,123 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Logo Detection on Images using CNN Models | Kélian Pons </title> <meta name="author" content="Kélian Pons"> <meta name="description" content="R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier."> <meta name="keywords" content="data-science, machine-learning, deep-learning, engineering, portfolio, centrale-lille"> <meta property="og:site_name" content="Kélian Pons"> <meta property="og:type" content="website"> <meta property="og:title" content="Kélian Pons | Logo Detection on Images using CNN Models"> <meta property="og:url" content="https://kelian0.github.io/projects/doshisha-logo-detection/"> <meta property="og:description" content="R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier."> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Logo Detection on Images using CNN Models"> <meta name="twitter:description" content="R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier."> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Kélian Pons"
+        },
+        "url": "https://kelian0.github.io/projects/doshisha-logo-detection/",
+        "@type": "WebSite",
+        "description": "R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier.",
+        "headline": "Logo Detection on Images using CNN Models",
+        
+        "sameAs": ["https://github.com/Kelian0","https://www.linkedin.com/in/k%C3%A9lian-pons-114315251"],
+        
+        "name": "Kélian Pons",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 1120px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/prof_pic.png?v=7055bb07a8203b21aec507b34edd7155"> <link rel="apple-touch-icon" href="/assets/img/prof_pic.png?v=7055bb07a8203b21aec507b34edd7155"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://kelian0.github.io/projects/doshisha-logo-detection/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Kélian</span> Pons <span class="kp-brand-dot" aria-hidden="true">.</span> </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">career </a> </li> <li class="nav-item active"> <a class="nav-link" href="/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="kp-search-label">Search <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="kp-shell"> <aside class="kp-sidebar" aria-label="Profile"> <div class="kp-profile-card"> <div class="kp-avatar-wrap"> <img src="/assets/img/prof_pic.png" alt="Kélian Pons" class="kp-avatar" loading="eager"> </div> <div class="kp-identity"> <div class="kp-name">Kélian Pons</div> <div class="kp-role">Last-Year Master's Student · Data Science &amp; Engineering</div> </div> <ul class="kp-contact-list"> <li> <i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Lille, France</span> </li> <li> <i class="fa-regular fa-envelope" aria-hidden="true"></i> <a href="mailto:kelian.pons@centrale.centralelille.fr" title="kelian.pons@centrale.centralelille.fr"> kelian.pons@centrale.centralelille.fr </a> </li> </ul> <div class="kp-social-links"> <a class="kp-social-btn" href="https://github.com/Kelian0" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-github" aria-hidden="true"></i> <span>GitHub</span> </a><a class="kp-social-btn" href="https://www.linkedin.com/in/k%C3%A9lian-pons-114315251" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-linkedin" aria-hidden="true"></i> <span>LinkedIn</span> </a> </div> </div> </aside> <div class="kp-main"> <article class="kp-project-detail"> <nav class="kp-breadcrumb" aria-label="Back to projects"> <a class="kp-back-link" href="/projects/"> <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects </a> </nav> <header class="kp-project-header"> <div class="kp-project-header-top"> <span class="kp-tag">computer vision · cnn</span><span class="kp-project-header-meta"> 2025 · Exchange Semester, Doshisha University </span> </div> <h1 class="kp-project-page-title">Logo Detection on Images using CNN Models</h1> <p class="kp-project-lead">R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier.</p> <div class="kp-actions kp-project-actions"><a class="kp-btn kp-btn-primary" href="https://github.com/Kelian0/doshisha-logo-detection" target="_blank" rel="noopener noreferrer"> <i class="fa-brands fa-github" aria-hidden="true"></i> <span>doshisha-logo-detection</span> </a></div> <div class="kp-project-tags" aria-label="Project tags"> <a class="kp-filter-btn" href="/projects/?tag=computer-vision"> computer-vision </a><a class="kp-filter-btn" href="/projects/?tag=deep-learning"> deep-learning </a> </div></header> <div class="kp-project-article"> <h2 id="overview">Overview</h2> <p>Developed as the final project for the <em>Advanced Pattern Recognition</em> course during my exchange semester at <strong>Doshisha University</strong> (Kyoto, Japan), this project implements a classic <strong>R-CNN-style object detection pipeline</strong> to localize the Doshisha University emblem in real-world photographs.</p> <p>Rather than training an end-to-end detector from scratch — impractical with only a few dozen labeled logo instances — the pipeline pairs unsupervised region proposals with transfer learning from an ImageNet-pretrained CNN backbone and a lightweight linear classifier.</p> <hr> <h2 id="dataset">Dataset</h2> <p>A custom image dataset was collected across campus scenes and standardized to a fixed width of <strong>500 pixels</strong> (<code class="language-plaintext highlighter-rouge">cv2.INTER_AREA</code>) to keep region proposal generation fast and consistent:</p> <ul> <li> <strong>31 positive images</strong> containing one or more Doshisha logos, from which <strong>42 positive logo bounding boxes</strong> were manually cropped.</li> <li> <strong>16 negative images</strong> containing no Doshisha logos, used to harvest background region proposals.</li> <li> <strong>7 held-out test images</strong> covering varied real-world contexts (apparel, campus posters, table stands, and book spines).</li> </ul> <hr> <h2 id="detection-pipeline">Detection Pipeline</h2> <p>Implemented end-to-end in <a href="https://github.com/Kelian0/doshisha-logo-detection/blob/main/Final%20Report%20Kelian.ipynb" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">Final Report Kelian.ipynb</code></a>, the system follows three sequential stages:</p> <ol> <li> <strong>Region Proposal via Selective Search:</strong> Uses OpenCV’s <code class="language-plaintext highlighter-rouge">createSelectiveSearchSegmentation</code> (<code class="language-plaintext highlighter-rouge">switchToSelectiveSearchFast</code>) to hierarchically merge superpixels by color, texture, size, and shape. This produces roughly <strong>~744 candidate regions</strong> per test image and <strong>43,182 negative region proposals</strong> across the 16 negative training images.</li> <li> <strong>CNN Feature Extraction (<code class="language-plaintext highlighter-rouge">ResNet-18</code>):</strong> Each candidate crop is resized (<code class="language-plaintext highlighter-rouge">Resize(256)</code> → <code class="language-plaintext highlighter-rouge">CenterCrop(224)</code>) and ImageNet-normalized, then passed through an ImageNet-pretrained <strong>ResNet-18</strong> (<code class="language-plaintext highlighter-rouge">torchvision.models.resnet18</code>) with its final classification layer removed to extract a <strong>512-dimensional feature vector</strong>.</li> <li> <strong>Binary Classification (<code class="language-plaintext highlighter-rouge">Linear SVM</code>):</strong> A <code class="language-plaintext highlighter-rouge">scikit-learn</code> linear Support Vector Machine (<code class="language-plaintext highlighter-rouge">SVC(kernel="linear", C=1)</code>) is trained on the shuffled feature vectors of <strong>42 positive crops</strong> and <strong>43,182 negative proposals</strong> (an approximately <strong>1,000:1 class imbalance</strong>). At inference time, every Selective Search proposal in a test image is scored and positive detections are drawn onto the scene.</li> </ol> <hr> <h2 id="results--error-analysis">Results &amp; Error Analysis</h2> <figure class="kp-figure"> <img src="/assets/img/projects/doshisha-logo-detection-results.png" alt="Doshisha University logo detection bounding boxes across 7 test images" data-zoomable="" loading="lazy"> <figcaption> Predicted bounding boxes on all 7 held-out test images, showing successful logo localization across apparel, posters, signage, and embossed book spines. </figcaption> </figure> <ul> <li> <strong>Strengths:</strong> Despite having only 42 positive training examples and no backbone fine-tuning, the detector accurately locates the Doshisha emblem across all 7 test images, including low-contrast embossed covers and varied scales.</li> <li> <strong>Observed limitations:</strong> Occasional false positives occur on simple <strong>geometric shapes</strong>, <strong>Kanji characters</strong>, and <strong>Roman letters</strong>, reflecting the geometric simplicity of the three-triangle logo and the extreme positive/negative training imbalance.</li> <li> <strong>Natural next steps:</strong> Adding <strong>Non-Maximum Suppression (NMS)</strong> to collapse overlapping bounding boxes, applying <strong>class weighting / hard negative mining</strong> for the SVM, and fine-tuning the upper ResNet blocks with data augmentation.</li> </ul> <hr> <h2 id="repository">Repository</h2> <ul> <li>Full notebook, README, and result figure: <a href="https://github.com/Kelian0/doshisha-logo-detection" rel="external nofollow noopener" target="_blank"><code class="language-plaintext highlighter-rouge">Kelian0/doshisha-logo-detection</code></a> </li> </ul> </div> </article> </div> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Kélian Pons. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 17, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-career",
+    title: "career",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-projects",
+          title: "projects",
+          description: "Selected Data Science, Reinforcement Learning, Computer Vision, and Engineering projects.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "projects-image-analysis-for-biodiversity-inventorying",
+          title: 'Image Analysis for Biodiversity Inventorying',
+          description: "Self-contained QGIS 3.x plugin automating IGN FLAIR-1 ResNet-34 U-Net semantic segmentation on aerial orthophotos for land-cover mapping and biodiversity monitoring.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/biodiversity-image-analysis/";
+            },},{id: "projects-collaborative-learning-without-orchestration-customized-and-decentralized-bandits",
+          title: 'Collaborative Learning Without Orchestration: Customized and Decentralized Bandits',
+          description: "Research project studying customized and decentralized multi-armed bandit algorithms enabling collaborative learning across agents without central orchestration.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/decentralized-bandits/";
+            },},{id: "projects-logo-detection-on-images-using-cnn-models",
+          title: 'Logo Detection on Images using CNN Models',
+          description: "R-CNN-style Doshisha University logo detector combining OpenCV Selective Search region proposals, pretrained ResNet-18 512-D embeddings, and a linear SVM classifier.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/doshisha-logo-detection/";
+            },},{id: "projects-stock-price-forecasting-on-the-nikkei-225-index",
+          title: 'Stock Price Forecasting on the Nikkei 225 Index',
+          description: "Financial time-series forecasting on the Nikkei 225 index using LSTM and LLM models.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/nikkei-forecasting/";
+            },},{id: "projects-fresnel-lens-solar-foundry",
+          title: 'Fresnel-Lens Solar Foundry',
+          description: "Team engineering project designing and assembling a solar foundry concentrating solar radiation using three Fresnel lenses.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/solar-foundry/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6B%65%6C%69%61%6E.%70%6F%6E%73@%63%65%6E%74%72%61%6C%65.%63%65%6E%74%72%61%6C%65%6C%69%6C%6C%65.%66%72", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/Kelian0", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/k%C3%A9lian-pons-114315251", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
